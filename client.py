@@ -5,7 +5,7 @@ BROKER = "172.30.30.19"
 PORT = 1883
 
 USERNAME = "iotbull"
-PASSWORD = "Nhb;ls<sr-3"
+PASSWORD = ""
 
 client = mqtt.Client()
 

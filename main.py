@@ -7,7 +7,7 @@ BROKER = "172.30.30.19"
 PORT = 1883
 
 USERNAME = "iotbull"      # ← логин EMQX
-PASSWORD = "Nhb;ls<sr-3"  # ← пароль EMQX
+PASSWORD = ""  # ← пароль EMQX
 
 TOPIC = "test/devprog/sensor1"
 # TOPIC = "iotbull/temperature"
