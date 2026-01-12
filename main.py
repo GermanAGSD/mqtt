@@ -6,8 +6,8 @@ import paho.mqtt.client as mqtt
 BROKER = "172.30.30.19"
 PORT = 1883
 
-USERNAME = "iotbull"      # ← логин EMQX
-PASSWORD = ""  # ← пароль EMQX
+USERNAME = "iotbull"
+PASSWORD = ""
 
 TOPIC = "test/devprog/sensor1"
 # TOPIC = "iotbull/temperature"
@@ -37,8 +37,6 @@ def on_message(client, userdata, msg):
 
     handle_message(msg.topic, data)
 
-# ---- BUSINESS LOGIC ----
-
 def handle_message(topic, data):
     print("🔧 Обработка данных:", data)
 
@@ -55,7 +53,6 @@ def main():
         clean_session=False
     )
 
-
     client.username_pw_set(USERNAME, PASSWORD)
 
 
@@ -63,10 +60,8 @@ def main():
     client.on_message = on_message
     client.on_disconnect = on_disconnect
 
-    # Автопереподключение
     client.reconnect_delay_set(min_delay=1, max_delay=30)
 
-    # Подключение
     client.connect(BROKER, PORT, keepalive=60)
 
     print("🚀 MQTT сервер запущен и ждёт сообщения...")
